@@ -1,0 +1,275 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 0.18in;
+}
+
+body {
+  width: 100vw;
+  margin: 0;
+  background-color: black;
+  color: rgb(240,240,240);
+  font-family: "Baloo 2", cursive;
+  padding: 1vw 1vw 0;
+  font-size: 1.2rem;
+}
+
+.heading, .navigation, main {
+  background-color: rgba(55,55,55, 0.6);
+  width: 98vw;
+}
+
+.heading {
+  padding: 1rem 0 0.1rem;
+}
+
+h1, h2, h3, h4 {
+  text-align: center;
+  margin: 0.1rem;
+}
+
+.navigation {
+  padding: 0.1rem 0 1rem;
+}
+
+main {
+  border-radius: 10px;
+  margin: 1vw 0;
+  padding: 0.5rem;
+  text-align: justify;
+  overflow: scroll;
+  height: 86vh;
+}
+
+nav {
+  display: flex;
+} 
+
+nav a {
+  display: flex;
+  border: 0.14rem solid #45B0D2;
+  line-height: 1.1rem;
+  border-radius: 1rem;
+  align-items: center;
+  text-align: center;
+  padding: 0.01rem;
+  justify-content: center;
+  width: 6.5rem;
+  height: 2.5rem;
+  text-decoration: none;
+  background-color: #45B0D266;
+  color: white;
+}
+
+nav a:hover {
+  background-color: #111;
+  color: #45B0D2;
+}
+
+.foreward {
+  background-color: #4169E166;
+  border-color: #4169E1;
+}
+
+.foreward:hover {
+  color: #4169E1;
+}
+
+.headings {
+  background-color:	#1E90FF66;
+  border-color: #1E90FF;
+}
+
+.headings:hover {
+  color: #1E90FF;
+}
+
+.sub-heading {
+  background-color:	#00BFFF66;
+  border-color: #00BFFF;
+}
+
+.sub-heading:hover {
+  color: #00BFFF;
+}
+
+h1 {
+  color: 	rgb(15,159,255);
+  font-size: 1.9rem;
+}
+
+#beginning header {
+  color: #4169E1;
+}
+
+h2 {
+  color: #1E90FF;
+  font-size: 1.75rem;
+}
+
+h3 {
+  color: #45B0D2;
+  font-size: 1.5rem;
+}
+
+h4 {
+  color: #00BFFF;
+  font-size: 1.4rem;
+}
+
+h5 {
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+main a:link {
+  color: #00BFFF;
+}
+
+main a:visited {
+  color: #4169E1;
+}
+
+main a:hover {
+  color: #1E90FF;
+}
+
+.external-site::after {
+  display: inline-block;
+  content: url(https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/arch-linux.svg);
+  vertical-align: super;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+code {
+  background-color: rgb(20,20,20);
+  padding: 1rem;
+  display: block;
+  border-radius: 5px;
+  border: 0.1rem solid white;
+  color: #00BFFF;
+}
+
+.note, .tip, .warning {
+  border-radius: 7px;
+  padding: 0.6rem;
+  margin: 1rem 0;
+}
+
+.note {
+  background-color: #1E90FF66;
+  border: 0.15rem solid #1E90FF;
+}
+
+.tip {
+  background-color: #00BFFF66;
+  border: 0.15rem solid #00BFFF;
+}
+
+.warning {
+  background-color: #FF220066;
+  border: 0.15rem solid #FF2200;
+}
+
+.title {
+  border-bottom: 1px solid black;
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.seperator {
+  border-bottom: 1px dashed white;
+  margin-bottom: 0.6rem;
+}
+
+table {
+  text-align: center;
+  vertical-align: middle;
+  border-collapse: collapse;
+}
+
+th {
+  color: lightblue;
+}
+
+th, td {
+  margin: 0;
+  border: 2px solid white;
+}
+
+.key {
+  background-color: rgb(20,20,20);
+  border-bottom: 2px solid rgb(10,10,10)
+}
+
+@media screen and (max-width: 45rem) {
+  .small_hide {
+    display: none;
+  }
+
+
+  nav {
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 0.05rem;
+    flex-wrap: wrap;
+  }
+
+  nav header {
+    font-size: 0; 
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .navigation {
+    border-radius: 0 0 10px 10px;
+  }
+
+  .heading {
+    border-radius: 10px 10px 0 0;
+  }
+
+}
+
+@media screen and (min-width: 45.00001rem) {
+
+  main {
+    width: 81vw;
+    margin-left: 1vw;
+  }
+
+  .navigation {
+    border-radius: 10px;
+    width: 20vw;
+    margin-top: 1vw;
+    padding: .7rem;
+  }
+
+  nav {
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 0.2rem;
+  }
+
+  nav a{
+    width: 16.2vw;
+    height: 6rem;
+  }
+
+  .bottom-content {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: row;
+  }
+
+  .heading {
+    border-radius: 10px;
+    padding: 0.5rem;
+  }

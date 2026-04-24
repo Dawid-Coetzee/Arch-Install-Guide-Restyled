@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="This is a detailed guide on how to fully install arch linux."/>
+    <link rel="stylesheet" href="styles.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>Arch Install Guide</title>
+  </head>
+
+  <body>
+
+    <div class="heading">
+      <h1>Arch Linux Installation Guide</h1>
+    </div>
+    <div class="bottom-content">
+      <div class="navigation">
+        <nav id="navbar">
+          <header><h2>Chapters</h2></header>
+          <a href="#Beginning" class="nav-link foreward">Beginning</a>
+          <a href="#1._Pre-Installation" class="nav-link headings">1. Pre-Installation</a>
+          <a href="#1.1" class="small_hide indent_1">1.1. Acquire an Installation Image</a>
+          <a href="#1.2" class="small_hide indent_1">1.2. Verify signature</a>
+          <a href="#1.3" class="small_hide indent_1">1.3. Prepare an installation medium</a>
+          <a href="#1.4" class="small_hide indent_1">1.4. Boot the live environment</a>
+          <a href="#1.5" class="small_hide indent_1">1.5. Set the console keyboard layout and font</a>
+          <a href="#1.6" class="small_hide indent_1">1.6. Verify the boot mode</a>
+          <a href="#1.7" class="small_hide indent_1">1.7. Connect to the internet</a>
+          <a href="#1.8" class="small_hide indent_1">1.8. Update the system clock</a>
+          <a href="#1.9" class="small_hide indent_1">1.9. Partition the disks</a>
+          <a href="#1.9.1" class="small_hide indent_2 sub-heading">1.9.1. Example layouts</a>
+          <a href="#1.10" class="small_hide indent_1">1.10. Format the partitions</a>
+          <a href="#1.11" class="small_hide indent_1">1.11. Mount the file systems</a>
+          <a href="#2._Installation" class="nav-link headings">2. Installation</a>
+          <a href="#2.1" class="small_hide indent_1">2.1. Select the mirrors</a>
+          <a href="#2.2" class="small_hide indent_1">2.2. Install essential packages</a>
+          <a href="#3._Configure_the_system" class="nav-link headings">3. Configure the System</a>
+          <a href="#3.1" class="small_hide indent_1">3.1. Fstab</a>
+          <a href="#3.2" class="small_hide indent_1">3.2. Chroot</a>
+          <a href="#3.3" class="small_hide indent_1">3.3. Time</a>
+          <a href="#3.4" class="small_hide indent_1">3.4. Localization</a>
+          <a href="#3.5" class="small_hide indent_1">3.5. Network configuration</a>
+          <a href="#3.6" class="small_hide indent_1">3.6. Initramfs</a>
+          <a href="#3.7" class="small_hide indent_1">3.7. Root password</a>
+          <a href="#3.8" class="small_hide indent_1">3.8. Boot loader</a>
+          <a href="#4._Reboot" class="nav-link headings">4. Reboot</a>
+          <a href="#5._Post-Installation" class="nav-link headings">5. Post-Installation</a>
+        </nav>
+      </div>
+      <main id="main-doc">
+        <section id="Beginning" class="main-section">
+
+          <header>
+            <h2>Beginning</h2>
+          </header>
+
+          <p>This document is a guide for installing <a href="https://wiki.archlinux.org/title/Arch_Linux">Arch Linux</a> using the live system booted from an installation medium made from an official installation image. The installation medium provides accessibility features which are described on the page <a href="https://wiki.archlinux.org/title/Install_Arch_Linux_with_accessibility_options">Install Arch Linux with accessibility options</a>. For alternative means of installation, see <a href="https://wiki.archlinux.org/title/Category:Installation_process">Category:Installation process</a>.</p>
+
+          <p>Before installing, it would be advised to view the <a href="https://wiki.archlinux.org/title/FAQ">FAQ</a>. For conventions used in this document, see <a href="https://wiki.archlinux.org/title/Help:Reading">Help:Reading</a>. In particular, code examples may contain placeholders (formatted in <span class="key"><em>italics</em></span>) that must be replaced manually.</p>
+
+          <p>This guide is kept concise and you are advised to follow the instructions in the presented order per section. For more detailed instructions, see the respective <a href="https://wiki.archlinux.org/title/ArchWiki">ArchWiki</a> articles or the various programs' <a href="https://wiki.archlinux.org/title/Man_page">man pages</a>, both linked from this guide. For interactive help, the <a href="https://wiki.archlinux.org/title/IRC_channel">IRC channel</a> and the <a class="external-site" href="https://bbs.archlinux.org/">forums</a> are also available.</p>
+
+          <p>Arch Linux should run on any <a class="external-site" href="https://en.wikipedia.org/wiki/X86-64">x86_64</a>-compatible machine with a minimum of 512 MiB RAM, though more memory is needed to boot the live system for installation.<a class="external-site" href="https://lists.archlinux.org/archives/list/arch-releng@lists.archlinux.org/message/D5HSGOFTPGYI6IZUEB3ZNAX4D3F3ID37/">[1]</a> A basic installation should take less than 2 GiB of disk space. As the installation process needs to retrieve packages from a remote repository, this guide assumes a working internet connection is available.</p>
+
+        </section>
+
+        <section id="1._Pre-Installation" class="main-section">
+
+          <header>
+            <h2>1. Pre-Installation</h2>
+          </header>
+
+          <h3 id="1.1">1.1. Acquire an installation image</h3>
+          <p>Visit the <a class="external-site" href="https://archlinux.org/download/">Download</a> page and, depending on how you want to boot, acquire the ISO file or a netboot image, and the respective PGP signature.</p>
+
+          <h3 id="1.2">1.2. Verify signature</h3>
+          <p>It is recommended to verify the image signature before use, especially when downloading from an <em>HTTP mirror</em>, where downloads are generally prone to be intercepted to <a class="external-site" href="https://www2.cs.arizona.edu/stork/packagemanagersecurity/attacks-on-package-managers.html">serve malicious images</a>.</p>
+
+          <p>Download the <em>ISO PGP</em> signature from <a class="external-site" href="https://archlinux.org/download/#checksums">https://archlinux.org/download/#checksums</a> to the ISO directory and follow the instructions there to verify it.</p>
+
+          <p>Alternatively, from an existing Arch Linux installation run:</p>
+
+          <code>$ pacman-key -v archlinux-version-x86_64.iso.sig</code>
+
+          <div class="note"><div class="title">Note</div>
+
+              The signature itself could be manipulated if it is downloaded from a mirror site, instead of from <a class="external-site" href="https://archlinux.org/download/">archlinux.org</a>. In this case, ensure that the public key, which is used to decode the signature, is signed by another, trustworthy key. The gpg command will output the fingerprint of the public key.
+              Another method to verify the authenticity of the signature is to ensure that the public key's fingerprint is identical to the key fingerprint of the <a class="external-site" href="https://archlinux.org/people/developers/">Arch Linux developer</a> who signed the ISO-file. See <a class="external-site" href="https://en.wikipedia.org/wiki/Public-key_cryptography">Wikipedia:Public-key cryptography</a> for more information on the public-key process to authenticate keys.</div>
+
+          <h3 id="1.3">1.3. Boot the live environment</h3>
+          <p>The ISO can be supplied to the target machine via a <a href="https://wiki.archlinux.org/title/USB_flash_installation_medium">USB flash drive</a>, an <a href="https://wiki.archlinux.org/title/Optical_disc_drive#Burning">optical disc</a> or a network with <a href="https://wiki.archlinux.org/title/PXE">PXE</a>: follow the appropriate article to prepare yourself an installation medium from the ISO file.</p>
+
+          <p>For the netboot image, follow <a href="https://wiki.archlinux.org/title/Netboot#Boot_from_a_USB_flash_drive">Netboot#Boot from a USB flash drive</a> to prepare a USB flash drive for UEFI booting.</p> 
+          
+          <h3 id="1.4">1.4. Prepare an installation medium</h3>
+          <div class="note"><div class="title">Note</div>
+  Arch Linux installation images do not support Secure Boot. You will need to <a href="https://wiki.archlinux.org/title/Unified_Extensible_Firmware_Interface/Secure_Boot#Disabling_Secure_Boot">disable Secure Boot</a> to boot the installation medium. If desired, <a href="https://wiki.archlinux.org/title/Secure_Boot">Secure Boot</a> can be set up after completing the installation.</div>
+
+  <ol>
+    <li>Point the current boot device to the one which has the Arch Linux installation medium. Typically it is achieved by pressing a key during the <a class="external-site" href="https://en.wikipedia.org/wiki/Power-on_self_test">POST</a> phase, as indicated on the splash screen. Refer to your motherboard's manual for details.</li>
+    <li>When the installation medium's boot loader menu appears,
+
+      <ul>
+        <li>if you used the ISO, select <em>Arch Linux install medium</em> and press <span class="key">Enter</span> to enter the installation environment.</li>
+        <li>if you used the Netboot image, choose a geographically close mirror from <em>Mirror</em> menu, then select <em>Boot Arch Linux</em> and press   <span class="key">Enter</span>.</li>
+      </ul>
+      <div class="tip"><div class="title">Tip</div>
+        <ul>
+            <li>The ISO uses <a href="https://wiki.archlinux.org/title/Systemd-boot">systemd-boot</a> for UEFI and <a href="https://wiki.archlinux.org/title/Syslinux">syslinux</a> for BIOS booting. Use respectively <span class="key">e</span> or <span class="key">Tab</span> to enter the <a href="https://wiki.archlinux.org/title/Kernel_parameters#Boot_loader_configuration">boot parameters</a>. The Netboot image uses iPXE and the boot parameters can be specified in the <em>Boot options</em> menu. See <a class="external-site" href="https://gitlab.archlinux.org/archlinux/mkinitcpio/mkinitcpio-archiso/blob/master/docs/README.bootparams">/usr/share/doc/mkinitcpio-archiso/README</a>.bootparams for a list.</li>
+            <li>A common example of manually defined boot parameter would be the font size. For better readability on HiDPI screens—when they are not already recognized as such—using <span class="key">fbcon=font:TER16x32</span> can help. See <a href="https://wiki.archlinux.org/title/HiDPI#Linux_console_(tty)">HiDPI#Linux console (tty)</a> for a detailed explanation.</li>
+            </ul>
+      </div></li>
+
+    <li>You will be logged in on the first <a class="external-site" href="https://en.wikipedia.org/wiki/Virtual_console">virtual console</a> as the root user, and presented with a <a href="https://wiki.archlinux.org/title/Zsh">Zsh</a> shell prompt.</li>
+  </ol>
+
+          <p>To switch to a different console—for example, to view this guide with <a class="external-site" href="https://lynx.invisible-island.net/lynx_help/Lynx_users_guide.html">Lynx</a> alongside the installation—use the <span class="key">Alt+<em>arrow</em></span> <a href="https://wiki.archlinux.org/title/Linux_console#Keyboard_shortcuts">keyboard shortcut</a>. To <a href="https://wiki.archlinux.org/title/Textedit">edit</a> configuration files, <a href="https://man.archlinux.org/man/mcedit.1">mcedit(1)</a>, <a href="https://wiki.archlinux.org/title/Nano#Usage">nano</a> and <a href="https://wiki.archlinux.org/title/Vim#Usage">vim</a> are available. See <a class="external-site" href="https://geo.mirror.pkgbuild.com/iso/latest/arch/pkglist.x86_64.txt">pkglist.x86_64.txt</a> for a list of the packages included in the installation medium. 
+  </p>
+          
+          <h3 id="1.5">1.5. Set the console keyboard layout and font</h3>
+          <p>The default <a href="https://wiki.archlinux.org/title/Console_keymap">console keymap</a> is <a class="external-site" href="https://en.wikipedia.org/wiki/File:KB_United_States-NoAltGr.svg">US</a>. Available layouts can be listed with:</p>
+
+          <code># localectl list-keymaps</code>
+
+          <p>To set the keyboard layout, pass its name to <a href="https://man.archlinux.org/man/loadkeys.1">loadkeys(1)</a>. For example, to set a <a class="external-site" href="https://en.wikipedia.org/wiki/File:KB_Germany.svg">German</a> keyboard layout:</p>
+
+          <code># loadkeys de-latin1</code>
+
+          <p><a href="https://wiki.archlinux.org/title/Console_fonts">Console fonts</a> are located in <span class="key">/usr/share/kbd/consolefonts/</span> and can likewise be set with <a href="https://man.archlinux.org/man/setfont.8">setfont(8)</a> omitting the path and file extension. For example, to use one of the largest fonts suitable for <a href="https://wiki.archlinux.org/title/HiDPI#Linux_console_(tty)">HiDPI screens</a>, run:</p>
+
+          <code># setfont ter-132b</code>
+          
+          <h3 id="1.6">1.6. Verify the boot mode</h3>
+          <p>
+            To verify the boot mode, check the <a href="https://wiki.archlinux.org/title/Unified_Extensible_Firmware_Interface#UEFI_firmware_bitness">UEFI bitness</a>:</p>
+
+            <code># cat /sys/firmware/efi/fw_platform_size</code>
+
+            <ul>
+                <li>If the command returns <span class="key">64</span>, the system is booted in UEFI mode and has a 64-bit x64 UEFI.</li>
+                <li>If the command returns <span class="key">32</span>, the system is booted in UEFI mode and has a 32-bit IA32 UEFI. While this is supported, it will limit the boot loader choice to those that support mixed mode booting.</li>
+                <li>If it returns <span class="key">No such file or directory</span>, the system may be booted in <a class="external-site" href="https://en.wikipedia.org/wiki/BIOS">BIOS</a> (or <a class="external-site" href="https://en.wikipedia.org/wiki/Compatibility_Support_Module">CSM</a>) mode.</li>
+            </ul>
+
+          <p>If the system did not boot in the mode you desired (UEFI vs BIOS), refer to your motherboard's manual.</p>
+          
+          <h3 id="1.7">1.7. Connect to the internet</h3>
+          <p>To set up a network connection in the live environment, go through the following steps:</p>
+
+          <ol>
+            <li>Ensure your <a href="https://wiki.archlinux.org/title/Network_interface">network interface</a> is listed and enabled, for example with <a href="https://man.archlinux.org/man/ip-link.8">ip-link(8)</a>: 
+            <code># ip link</code></li>
+            <li>For wireless and WWAN, make sure the card is not blocked with <a href="https://wiki.archlinux.org/title/Rfkill">rfkill</href>.</li>
+            <li>
+              Connect to the network: 
+              <ul>
+                <li>Ethernet—plug in the cable.</li>
+                <li>Wi-Fi—authenticate to the wireless network using <a href="https://wiki.archlinux.org/title/Iwctl">iwctl</a>.</li>
+                <li>Mobile broadband modem—connect to the mobile network with the <a href="https://wiki.archlinux.org/title/Mmcli">mmcli</a> utility.</li>
+              </ul>
+            </li>
+            <li>
+              Configure your network connection: 
+              <ul>
+                <li><a href="https://wiki.archlinux.org/title/DHCP">DHCP</a>: dynamic IP address and DNS server assignment (provided by <a href="https://wiki.archlinux.org/title/Systemd-networkd">systemd-networkd</a> and <a href="https://wiki.archlinux.org/title/Systemd-resolved">systemd-resolved</a>) should work out of the box for Ethernet, WLAN, and WWAN network interfaces.</li>
+                <li>Static IP address: follow <a href="https://wiki.archlinux.org/title/Network_configuration#Static_IP_address">Network configuration#Static IP address</a>.</li>
+              </ul>
+            </li>
+            <li>The connection may be verified with <a href="https://wiki.archlinux.org/title/Ping">ping</a>: 
+              <code># ping ping.archlinux.org</code>
+              <div class="note"><div class="title">Note</div>
+      In the installation image, <a href="https://wiki.archlinux.org/title/Systemd-networkd">systemd-networkd</a>, <a href="https://wiki.archlinux.org/title/Systemd-resolved">systemd-resolved</a>, <a href="https://wiki.archlinux.org/title/Iwd">iwd</a> and <a href="https://wiki.archlinux.org/title/ModemManager">ModemManager</a> are preconfigured and enabled by default. That will not be the case for the installed system.</div>
+            </li>
+          </ol>
+          
+          <h3 id="1.8">1.8. Update the system clock</h3>
+          <p>The live system needs accurate time to prevent package signature verification failures and TLS certificate errors. The systemd-timesyncd service is enabled by default in the live environment and time will be synchronized automatically once a connection to the internet is established.</p>
+
+          <p>Use timedatectl(1) to ensure the system clock is synchronized:</p> 
+          <code># timedatectl</code>
+
+          
+          <h3 id="1.9">1.9. Partition the disks</h3>
+
+          <p>When recognized by the live system, disks are assigned to a <a href="https://wiki.archlinux.org/title/Block_device">block device</a> such as <span class="key">/dev/sda</span>, <span class="key">/dev/nvme0n1</span> or <span class="key">/dev/mmcblk0</span>. To identify these devices, use <a href="https://wiki.archlinux.org/title/Lsblk">lsblk</a> or <em>fdisk</em>.</p>
+
+          <code># fdisk -l</code>
+
+          <p>Results ending in <span class="key">rom</span>, <span class="key">loop</span> or <span class="key">airootfs</span> may be ignored. <span class="key">mmcblk*</span> devices ending in <span class="key">rpmb</span>, <span class="key">boot0</span> and <span class="key">boot1</span> can be ignored.</p>
+
+          <div class="note"><div class="title">Note</div>
+  If the disk does not show up, <a href="https://wiki.archlinux.org/title/Partitioning#Drives_are_not_visible_when_firmware_RAID_is_enabled">make sure the disk controller is not in RAID mode</a>.</div>
+
+          <div class="tip"><div class="title">Tip</div>
+  Check that your NVMe drives and Advanced Format hard disk drives are using the <a href="https://wiki.archlinux.org/title/Advanced_Format">optimal logical sector size</a> before partitioning.</div>
+
+          <p>The following <a href="https://wiki.archlinux.org/title/Partition">partitions</a> are <strong>required</strong> for a chosen device:</p>
+
+          <ul>
+            <li>One partition for the <a class="external-site" href="https://en.wikipedia.org/wiki/Root_directory">root directory</a> <span class="key">/</span>.</li>
+            <li>For booting in <a href="https://wiki.archlinux.org/title/UEFI">UEFI</a> mode: an <a href="https://wiki.archlinux.org/title/EFI_system_partition">EFI system partition</a>.</li>
+          </ul>
+          <p>Use a <a href="https://wiki.archlinux.org/title/Partitioning#Partitioning_tools">partitioning tool</a> like <a href="https://wiki.archlinux.org/title/Fdisk">fdisk</a> to modify partition tables. For example:</p>
+          <code># fdisk <em>/dev/the_disk_to_be_partitioned</em></code>
+          <div class="note"><div class="title">Note</div>
+            <ul>
+              <li>Take time to plan a long-term partitioning scheme to avoid risky and complicated conversion or re-partitioning procedures in the future.</li>
+              <li>If you want to create any stacked block devices for <a href="https://wiki.archlinux.org/title/Install_Arch_Linux_on_LVM">LVM</a>, <a href="https://wiki.archlinux.org/title/Dm-crypt">system encryption</a> or <a href="https://wiki.archlinux.org/title/RAID">RAID</a>, do it now.</li>
+              <li>If the disk from which you want to boot <a href="https://wiki.archlinux.org/title/EFI_system_partition#Check_for_an_existing_partition">already has an EFI system partition</a>, do not create another one, but use the existing partition instead.</li>
+              <li><a href="https://wiki.archlinux.org/title/Swap">Swap</a> space can be set on a <a href="https://wiki.archlinux.org/title/Swap_file">swap file</a> for file systems supporting it. Alternatively, disk based swap can be avoided entirely by setting up <a href="https://wiki.archlinux.org/title/Zram#Usage_as_swap">swap on zram</a> after installing the system.</li>
+            </ul>
+          </div>
+
+          <h4 id="1.9.1">1.9.1. Example layouts</h4>
+
+          <h5>UEFI with <a href="https://wiki.archlinux.org/title/GPT">GPT</a></h5>
+          <table>
+            <thead>
+              <tr>
+                <th>Mount point on the installed system</th>
+                <th>Partition</th>
+                <th><a class="external-site" href="https://en.wikipedia.org/wiki/GUID_Partition_Table#Partition_type_GUIDs">Partition type</a></th>
+                <th>Suggested size</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="key">/boot</span><sup>1</sup></td>
+                <td><span class="key"><em>/dev/efi_system_partition</em></span></td>
+                <td><a href="https://wiki.archlinux.org/title/EFI_system_partition">EFI system partition</a></td>
+                <td>1 GiB</td>
+              </tr>
+              <tr>
+                <td><span class="key">[SWAP]</span></td>
+                <td><span class="key"><em>/dev/swap_partition</em></span></td>
+                <td>Linux swap</td>
+                <td>At least 4 GiB</td>
+              </tr>
+              <tr>
+                <td><span class="key">/</span></td>
+                <td><span class="key"><em>/dev/root_partition</em></span></td>
+                <td>Linux x86-64 root (/)</td>
+                <td>Remainder of the device. At least 23–32 GiB.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p><a href="https://wiki.archlinux.org/title/EFI_system_partition#Typical_mount_points">Other mount points</a>, such as <span class="key">/efi</span>, are possible, provided that the used boot loader is capable of loading the kernel and initramfs images from the root volume. See the warning in <a href="https://wiki.archlinux.org/title/Arch_boot_process#Boot_loader">Arch boot process#Boot loader</a>.</p>
+
+          <h5>BIOS with <a href="https://wiki.archlinux.org/title/MBR">MBR</a></h5>
+          <table>
+            <thead>
+              <tr>
+                <th>Mount point on the installed system</th>
+                <th>Partition</th>
+                <th><a class="external-site" href="https://en.wikipedia.org/wiki/GUID_Partition_Table#Partition_type_GUIDs">Partition type</a></th>
+                <th>Suggested size</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="key">[SWAP]</span></td>
+                <td><span class="key"><em>/dev/swap_partition</em></span></td>
+                <td>Linux swap</td>
+                <td>At least 4 GiB</td>
+              </tr>
+              <tr>
+                <td><span class="key">/</span></td>
+                <td><span class="key"><em>/dev/root_partition</em></span></td>
+                <td>Linux</td>
+                <td>Remainder of the device. At least 23–32 GiB.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>See also <a href="https://wiki.archlinux.org/title/Partitioning#Example_layouts">Partitioning#Example layouts</a>.</p>
+
+          <h3 id="1.10">1.10. Format the partitions</h3>
+          <p>Once the partitions have been created, each newly created partition must be formatted with an appropriate <a href="https://wiki.archlinux.org/title/File_system">file system</a>. See <a href="https://wiki.archlinux.org/title/File_systems#Create_a_file_system">File systems#Create a file system</a> for details.</p>
+
+          <p>For example, to create an <a href="https://wiki.archlinux.org/title/Ext4">Ext4</a> file system on <span class="key"><em>/dev/root_partition</em></span>, run:</p>
+
+          <code># mkfs.ext4 <em>/dev/root_partition</em></code>
+
+          <p>If you created a partition for <a href="https://wiki.archlinux.org/title/Swap">swap</a>, initialize it with <a href="https://man.archlinux.org/man/mkswap.8">mkswap(8)</a>:</p>
+
+          <code># mkswap <em>/dev/swap_partition</em></code>
+
+          <div class="note"><div class="title">Note</div>
+  For stacked block devices replace <span class="key"><em>/dev/*_partition</em></span> with the appropriate block device path.</div>
+
+          <p>If you created an EFI system partition, <a href="https://wiki.archlinux.org/title/EFI_system_partition#Format_the_partition">format it</a> to FAT32 using <a href="https://man.archlinux.org/man/mkfs.fat.8">mkfs.fat(8)</a>.</p>
+
+          <div class="warning"><div class="title">Warning</div>
+  Only format the EFI system partition if you created it during the partitioning step. If there already was an EFI system partition on disk beforehand, reformatting it can destroy the boot loaders of other installed operating systems.</div>
+
+          <code># mkfs.fat -F 32 <em>/dev/efi_system_partition</em></code>
+
+          <h3 id="1.11">1.11. Mount the file systems</h3>
+          <p><a href="https://wiki.archlinux.org/title/Mount">Mount</a> the root volume to <span class="key">/mnt</span>. For example, if the root volume is <span class="key"><em>/dev/root_partition</em></span>:</p>
+
+          <code># mount <em>/dev/root_partition</em> /mnt</code>
+
+          <p>Create any remaining mount points under <span class="key">/mnt</span> (such as <span class="key">/mnt/boot</span> for <span class="key">/boot</span>) and mount the volumes in their corresponding hierarchical order.</p>
+
+          <div class="tip"><div class="title">Tip</div>
+  Run <a href="https://man.archlinux.org/man/mount.8">mount(8)</a> with the <span class="key">--mkdir</span> option to create the specified mount point. Alternatively, create it using <span class="https://man.archlinux.org/man/mkdir.1">mkdir(1)</span> beforehand.</div>
+
+          <p>For UEFI systems, mount the EFI system partition. For example:</p>
+
+          <code># mount --mkdir <em>/dev/efi_system_partition</em> /mnt/boot</code>
+
+          <p>If you created a <a href="https://wiki.archlinux.org/title/Swap">swap</a> volume, enable it with <a href="https://man.archlinux.org/man/swapon.8">swapon(8)</a>:</p>
+
+          <code># swapon <em>/dev/swap_partition</em></code>
+
+          <p><a href="https://man.archlinux.org/man/genfstab.8">genfstab(8)</a> will later detect mounted file systems and swap space.</p>
+
+        </section>
+
+        <section id="2._Installation" class="main-section">
+
+          <header>
+            <h2>2. Installation</h2>
+          </header>
+
+          <h3 id="2.1">2.1. Select the mirrors</h3>
+          <p>Packages to be installed must be downloaded from <a href="https://wiki.archlinux.org/title/Mirrors">mirror servers</a>, which are defined in <span class="key">/etc/pacman.d/mirrorlist</span>. The higher a mirror is placed in the list, the more priority it is given when downloading a package.</p>
+
+          <p>On the live system, all HTTPS mirrors are enabled (i.e. uncommented). The topmost worldwide mirror should be fast enough for most people, but you may still want to inspect the file to see if it is satisfactory. If it is not, <a href="https://wiki.archlinux.org/title/Textedit">edit</a> the file accordingly, and move the geographically closest mirrors to the top of the list, although other criteria should be taken into account. Alternatively, you can use <a href="https://wiki.archlinux.org/title/Reflector">reflector</a> to create a mirrorlist file based on various criteria.</p>
+
+          <p>This file will later be copied to the new system by <em>pacstrap</em>, so it is worth getting right. </p>
+
+          <h3 id="2.2">2.2. Install essential packages</h3>
+          <p>No configuration (except for <span class="key">/etc/pacman.d/mirrorlist</span>) gets carried over from the live environment to the installed system. The only mandatory package to install is <a href="https://archlinux.org/packages/?name=base">base</a>, which <strong>does not</strong> include all tools from the live installation, so installing more packages is frequently necessary.</p>
+
+          <p>In particular, review the following software and install everything that you need:</p>
+
+          <ul>
+            <li>CPU <a href="https://wiki.archlinux.org/title/Microcode">microcode</a> updates—<a href="https://archlinux.org/packages/?name=amd-ucode">amd-ucode</a> or <a href="https://archlinux.org/packages/?name=intel-ucode">intel-ucode</a>—for hardware bug and security fixes,</li>
+            <li><a href="https://wiki.archlinux.org/title/File_systems">userspace utilities for file systems</a> that will be used on the system—for the purposes of e.g. file system creation and <a href="https://wiki.archlinux.org/title/Fsck">fsck</a>,</li>
+            <li>utilities for accessing and managing <a href="https://wiki.archlinux.org/title/RAID#Installation">RAID</a> or <a href="https://wiki.archlinux.org/title/LVM#Installation">LVM</a> if they will be used on the system,</li>
+            <li>specific <a href="https://wiki.archlinux.org/title/Firmware">firmware</a> for other devices not included in <a href="https://archlinux.org/packages/?name=linux-firmware">linux-firmware</a> (e.g. <a href="https://archlinux.org/packages/?name=sof-firmware">sof-firmware</a> for <a href="https://wiki.archlinux.org/title/Advanced_Linux_Sound_Architecture#Firmware">onboard audio</a>, <a href="https://archlinux.org/packages/?name=linux-firmware-marvell">linux-firmware-marvell</a> for Marvell wireless and any of the multiple firmware packages for <a href="https://wiki.archlinux.org/title/Broadcom_wireless">Broadcom wireless</a>),</li>
+            <li>software necessary for <a href="https://wiki.archlinux.org/title/Networking">networking</a> (e.g. <a href="https://wiki.archlinux.org/title/Network_configuration#Network_managers">a network manager or a standalone DHCP client</a>, <a href="https://wiki.archlinux.org/title/Network_configuration/Wireless#Authentication">authentication software</a> for Wi-Fi, <a href="https://wiki.archlinux.org/title/ModemManager">ModemManager</a> for mobile broadband connections),</li>
+            <li>a <a href="https://wiki.archlinux.org/title/List_of_applications/Documents#Console">console text editor</a> (e.g <a href="https://wiki.archlinux.org/title/Nano">nano</a>) to allow editing configuration files from the console,</li>
+            <li>packages for accessing documentation in <a href="https://wiki.archlinux.org/title/Man">man</a> and <a href="https://wiki.archlinux.org/title/Info">info</a> pages: <a href="https://archlinux.org/packages/?name=man-db">man-db</a>, <a href="https://archlinux.org/packages/?name=man-pages">man-pages</a> and <a href="https://archlinux.org/packages/?name=texinfo">texinfo</a>.</li>
+          </ul>
+
+          <p>For comparison, packages available in the live system can be found in <a class="external-site" href="https://geo.mirror.pkgbuild.com/iso/latest/arch/pkglist.x86_64.txt">pkglist.x86_64.txt</a>.</p>
+
+          <p>To install more packages or package groups, append the names to the <a href="https://man.archlinux.org/man/pacstrap.8">pacstrap(8)</a> command below (space separated) or use <a href="https://wiki.archlinux.org/title/Pacman">pacman</a> to <a href="https://wiki.archlinux.org/title/Install">install</a> them while <a href="https://wiki.archlinux.org/title/Installation_guide#Chroot">chrooted into the new system</a>.</p>
+
+          <p>For example, a basic installation with the Linux <a href="https://wiki.archlinux.org/title/Kernel">kernel</a> and firmware for common hardware:</p>
+
+          <code># pacstrap -K /mnt base linux linux-firmware</code>
+
+          <div class="tip"><div class="title">Tip</div>
+            <ul>
+              <li>You can substitute <a href="https://archlinux.org/packages/?name=linux">linux</a> with a <a href="https://wiki.archlinux.org/title/Kernel">kernel</a> package of your choice, or you could omit it entirely when installing in a <a class="external-site" href="https://en.wikipedia.org/wiki/Container_(virtualization)">container</a>.</li>
+              <li>You could omit the installation of the firmware package when installing in a virtual machine or container.</li>
+              <li>This initial package selection in pacstrap only needs to include what is required for the system to boot; all other software can be installed or replaced post-installation.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="3._Configure_the_system" class="main-section">
+
+          <header>
+            <h2>3. Configure the system</h2>
+          </header>
+
+          <h3 id="3.1">3.1. Fstab</h3>
+          <p>To get needed file systems (like the one used for the boot directory <span class="key">/boot</span>) mounted on startup, generate an <a href="https://wiki.archlinux.org/title/Fstab">fstab</a> file. Use <span class="key">-U</span> or <span class="key">-L</span> to define by <a href="https://wiki.archlinux.org/title/UUID">UUID</a> or labels, respectively:</p>
+
+          <code># genfstab -U /mnt >> /mnt/etc/fstab</code>
+
+          <p>Check the resulting <span class="key">/mnt/etc/fstab</span> file, and <a href="https://wiki.archlinux.org/title/Textedit">edit</a> it in case of errors.</p>
+
+          <h3 id="3.2">3.2. Chroot</h3>
+          <p>To directly interact with the new system's environment, tools, and configurations for the next steps as if you were booted into it, <a href="https://wiki.archlinux.org/title/Change_root">change root</a> into the new system:</p>
+
+          <code># arch-chroot /mnt</code>
+
+          <div class="note">Note
+  Some <a href="https://wiki.archlinux.org/title/Systemd">systemd</a> tools such as <a href="https://man.archlinux.org/man/hostnamectl.1">hostnamectl(1)</a>, <a href="https://man.archlinux.org/man/localectl.1">localectl(1)</a> and <a href="https://man.archlinux.org/man/timedatectl.1">timedatectl(1)</a> cannot be used inside a <a href="https://man.archlinux.org/man/chroot.1">chroot(1)</a>, as they require an active <a href="https://wiki.archlinux.org/title/Dbus">dbus</a> connection. <a href="https://github.com/systemd/systemd/issues/798#issuecomment-126568596">[2]</a></div>
+
+          <h3 id="3.3">3.3. Time</h3>
+          <p>For human convenience (e.g. showing the correct local time or handling Daylight Saving Time), set the <a href="https://wiki.archlinux.org/title/Time_zone">time zone</a>:</p>
+
+          <code># ln -sf /usr/share/zoneinfo/Area/Location /etc/localtime</code>
+
+          <p>Run <a href="https://man.archlinux.org/man/hwclock.8">hwclock(8)</a> to generate <span class="key">/etc/adjtime</span>:</p>
+
+          <code># hwclock --systohc</code>
+
+          <p>This command assumes the hardware clock is set to <a class="external-site" href="https://en.wikipedia.org/wiki/UTC">UTC</a>. See <a href="https://wiki.archlinux.org/title/System_time#Time_standard">System time#Time standard</a> for details.</p>
+
+          <p>To prevent clock drift and ensure accurate time, set up <a href="https://wiki.archlinux.org/title/Time_synchronization">time synchronization</a> using a <a class="external-site" href="https://en.wikipedia.org/wiki/Network_Time_Protocol">Network Time Protocol</a> (NTP) client such as <a href="https://wiki.archlinux.org/title/Systemd-timesyncd">systemd-timesyncd</a>.</p>
+
+          <h3 id="3.4">3.4. Localization</h3>
+          <p>To use the correct region and language specific formatting (like dates, currency, decimal separators), <a href="https://wiki.archlinux.org/title/Textedit">edit</a> <span class="key">/etc/locale.gen</span> and uncomment the UTF-8 <a href="https://wiki.archlinux.org/title/Locale">locales</a> you will be using. Generate the locales by running:</p>
+
+          <code># locale-gen</code>
+
+          <p><a href="https://wiki.archlinux.org/title/Create">Create</a> the <a href="https://man.archlinux.org/man/locale.conf.5">locale.conf(5)</a> file, and <a href="https://wiki.archlinux.org/title/Locale#Setting_the_system_locale">set the LANG variable</a> accordingly:</p>
+
+          <code>
+            /etc/locale.conf
+
+            <div class="seperator"></div>
+
+            LANG=<em>en_US.UTF-8</em>
+          </code>
+
+          <p>If you <a href="https://wiki.archlinux.org/title/Installation_guide#Set_the_console_keyboard_layout_and_font">set the console keyboard layout</a>, make the changes persistent in <a href="https://man.archlinux.org/man/vconsole.conf.5">vconsole.conf(5)</a>:</p>
+
+          <code>
+            /etc/vconsole.conf
+
+            <div class="seperator"></div>
+
+            KEYMAP=<em>de-latin1</em>
+          </code>
+
+          <h3 id="3.5">3.5. Network configuration</h3>
+          <p>To assign a consistent, identifiable name to your system (particularly useful in a networked environment), <a href="https://wiki.archlinux.org/title/Create">create</a> the <a href="https://wiki.archlinux.org/title/Hostname">hostname</a> file:</p>
+
+          <code>
+            /etc/hostname
+
+            <em>yourhostname</em>
+          </code>
+
+          <div class="tip"><div class="title">Tip</div>
+  For advice on choosing a hostname, see <a class="external-site" href="https://tools.ietf.org/html/rfc1178">RFC 1178</a>. As explained in <a href="https://man.archlinux.org/man/hostname.7">hostname(7)</a>, it must contain from 1 to 63 characters, using only lowercase <span class="key">a</span> to <span class="key">z</span>, <span class="key">0</span> to <span class="key">9</span>, and <span class="key">-</span>, and must not start with <span class="key">-</span>.</div>
+
+          <p>Complete the <a href="https://wiki.archlinux.org/title/Network_configuration">network configuration</a> for the newly installed environment. That may include installing suitable <a href="https://wiki.archlinux.org/title/Network_management">network management</a> software, configuring it if necessary and enabling its systemd unit so that it starts at boot.</p>
+
+          <h3 id="3.6">3.6. Initramfs</h3>
+          <p>Creating a new initramfs is usually not required, because <a href="https://wiki.archlinux.org/title/Mkinitcpio">mkinitcpio</a> was run on installation of the <a href="https://wiki.archlinux.org/title/Kernel">kernel</a> package with pacstrap.</p>
+
+          <p>For <a href="https://wiki.archlinux.org/title/Install_Arch_Linux_on_LVM#Adding_mkinitcpio_hooks">LVM</a>, <a href="https://wiki.archlinux.org/title/Dm-crypt">system encryption</a> or <a href="https://wiki.archlinux.org/title/RAID#Configure_mkinitcpio">RAID</a>, modify <a href="https://man.archlinux.org/man/mkinitcpio.conf.5">mkinitcpio.conf(5)</a> and recreate the initramfs image. If you <a href="https://wiki.archlinux.org/title/Installation_guide#Localization">have changed the default console keymap</a>, only recreating the initramfs is required:</p>
+
+          <code># mkinitcpio -P</code>
+
+          <h3 id="3.7">3.7. Root password</h3>
+          <p>Set a secure <a href="https://wiki.archlinux.org/title/Password">password</a> for the <a class="external-link" href="https://en.wikipedia.org/wiki/Superuser">root user</a> to allow performing administrative actions:</p>
+
+          <h3 id="3.8">3.8. Boot loader</h3>
+          <p>Choose a boot loader applicable to your partitioning scheme and install it. See the explanations and the comparison table in <a href="https://wiki.archlinux.org/title/Arch_boot_process#Boot_loader">Arch boot process#Boot loader</a> to make your choice, then follow the installation instructions on its dedicated page.</p>
+        </section>
+
+        <section id="4._Reboot" class="main-section">
+          <header>
+            <h2>4. Reboot</h2>
+          </header>
+
+          <p>Exit the chroot environment by typing <span class="key">exit</span> or pressing <span class="key">Ctrl+d</span>.</p>
+
+          <p>Optionally manually unmount all the partitions with <span class="key">umount -R /mnt</span>: this allows noticing any "busy" partitions, and finding the cause with <a href="https://man.archlinux.org/man/fuser.1">fuser(1)</a>.</p>
+
+          <p>Finally, restart the machine by typing <span class="key">reboot</span>: any partitions still mounted will be automatically unmounted by systemd. Remember to remove the installation medium and then login into the new system with the root account.</p> 
+        </section>
+
+        <section id="5._Post-Installation" class="main-section">
+          <header>
+            <h2>5. Post-Installation</h2>
+          </header>
+
+            <p>See <a href="https://wiki.archlinux.org/title/General_recommendations">General recommendations</a> for system management directions and post-installation tutorials (like creating unprivileged user accounts, setting up a graphical user interface, sound or a touchpad).</p>
+
+            <p>For a list of applications that may be of interest, see <a href="https://wiki.archlinux.org/title/List_of_applications">List of applications</a>.</p> 
+
+        </section>
+      </main>
+    </div>
+  </body>
+
+</html>
